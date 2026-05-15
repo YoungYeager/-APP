@@ -2,159 +2,72 @@
   <div class="profile-page">
     <section class="hero-card">
       <div class="profile-top">
-        <img class="avatar" :src="userStore.currentUser.avatar" :alt="userStore.currentUser.name" />
+        <img class="avatar" :src="userStore.currentUser.avatar" :alt="cleanAccount.name" />
         <div>
-          <p class="eyebrow">个人中心 / 用户资产</p>
-          <h1>{{ userStore.currentUser.name }}</h1>
-          <p class="hero-copy">
-            这里承接你的积分、票夹、作品、收藏、成长数据和创作者工作台，是所有个人资产的统一入口。
-          </p>
+          <p class="eyebrow">个人中心</p>
+          <h1>{{ cleanAccount.name }}</h1>
+          <p class="hero-copy">{{ cleanAccount.role }} · 积分、票夹、戏曲收藏和角色工作台统一入口</p>
         </div>
       </div>
+
       <div class="stats-row">
-        <div class="stat-card">
+        <button class="stat-card" @click="router.push('/profile/points')">
           <strong>{{ userStore.points }}</strong>
           <span>当前积分</span>
-        </div>
-        <div class="stat-card">
+          <small>可兑换权益</small>
+        </button>
+        <button class="stat-card" @click="router.push('/ticket-wallet')">
           <strong>{{ ticketStore.orders.length }}</strong>
           <span>票务订单</span>
-        </div>
-        <div class="stat-card">
+          <small>{{ paidTicketCount }} 张待观演</small>
+        </button>
+        <button class="stat-card" @click="router.push('/profile/favorites')">
           <strong>{{ favoritesStore.count }}</strong>
-          <span>内容收藏</span>
+          <span>戏曲收藏</span>
+          <small>曲目与唱段</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="workspace-card">
+      <div class="section-head">
+        <div>
+          <h2>{{ workspaceTitle }}</h2>
+          <p>{{ workspaceCopy }}</p>
         </div>
+        <span>{{ cleanAccount.role }}</span>
+      </div>
+
+      <div class="workspace-grid">
+        <button v-for="module in visibleModules" :key="module.key" class="module-card" @click="openModule(module.key)">
+          <strong>{{ module.count }}</strong>
+          <span>{{ module.label }}</span>
+          <small>{{ module.desc }}</small>
+        </button>
       </div>
     </section>
 
     <section class="quick-grid">
-      <button class="quick-card" @click="router.push('/publish')">
-        <strong>作品上架台</strong>
-        <span>继续管理发布草稿、识别歌词和作品上架。</span>
+      <button class="quick-card" @click="router.push('/shop')">
+        <strong>进入商城</strong>
+        <span>浏览商品、查看详情、积分兑换和商品评价。</span>
       </button>
-      <button class="quick-card" @click="router.push('/tickets')">
-        <strong>票夹与座位单</strong>
-        <span>查看购票记录、票夹状态和票务联动商品。</span>
-      </button>
-      <button class="quick-card" @click="router.push('/moments')">
-        <strong>我的发布</strong>
-        <span>查看跟唱作品、演出分享和互动记录。</span>
+      <button class="quick-card" @click="router.push('/ticket-wallet')">
+        <strong>我的票夹</strong>
+        <span>查看购票记录、票券状态和观演信息。</span>
       </button>
       <button class="quick-card" @click="router.push('/growth')">
         <strong>成长中心</strong>
-        <span>查看练习次数、最佳成绩、唱段进度和积分成长。</span>
+        <span>查看练习次数、最好成绩和唱段进度。</span>
       </button>
-      <button class="quick-card" @click="router.push('/community')">
-        <strong>互动记录</strong>
-        <span>继续查看讨论、建议和社区里的最新反馈。</span>
+      <button class="quick-card" @click="router.push('/profile/theme')">
+        <strong>主题皮肤</strong>
+        <span>切换简雅配色，适配整个 App 的视觉风格。</span>
       </button>
       <button class="quick-card" @click="router.push('/settings')">
-        <strong>设置中心</strong>
-        <span>主题换肤、缓存清理、帮助反馈和账号切换。</span>
+        <strong>账号切换</strong>
+        <span>切换普通用户、商家账号和系统管理员。</span>
       </button>
-    </section>
-
-    <section class="section-block">
-      <div class="section-head">
-        <h2>成长概览</h2>
-        <span class="section-tip">跟唱与学习沉淀</span>
-      </div>
-      <div class="overview-grid">
-        <div class="overview-card">
-          <strong>{{ userStore.growthSummary.totalPracticeCount }}</strong>
-          <span>累计练习</span>
-        </div>
-        <div class="overview-card">
-          <strong>{{ userStore.growthSummary.bestScore }}</strong>
-          <span>最佳成绩</span>
-        </div>
-        <div class="overview-card">
-          <strong>{{ userStore.growthSummary.averageScore }}</strong>
-          <span>平均成绩</span>
-        </div>
-        <div class="overview-card">
-          <strong>{{ userStore.growthSummary.segmentPracticeCount }}</strong>
-          <span>完成唱段</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block">
-      <div class="section-head">
-        <h2>创作者工作台</h2>
-        <span class="section-tip">作品与周边管理</span>
-      </div>
-      <div class="overview-grid">
-        <div class="overview-card">
-          <strong>{{ publishStore.drafts.length }}</strong>
-          <span>作品草稿</span>
-        </div>
-        <div class="overview-card">
-          <strong>{{ userStore.creatorOverview.publishedCount }}</strong>
-          <span>已上架周边</span>
-        </div>
-        <div class="overview-card">
-          <strong>{{ userStore.creatorOverview.draftCount }}</strong>
-          <span>待处理商品</span>
-        </div>
-      </div>
-      <div class="goods-list">
-        <div v-for="item in userStore.creatorGoods" :key="item.id" class="goods-item">
-          <div>
-            <strong>{{ item.title }}</strong>
-            <p>{{ item.status }} · 库存 {{ item.inventory }}</p>
-          </div>
-          <button class="ghost-btn" @click="userStore.toggleGoodsStatus(item.id)">
-            {{ item.status === '已上架' ? '下架' : '上架' }}
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block dual-grid">
-      <div class="panel-card">
-        <div class="section-head compact">
-          <h2>最近购票与订单</h2>
-        </div>
-        <div class="ticket-list">
-          <div v-for="item in ticketStore.orders.slice(0, 3)" :key="item.id" class="ticket-item">
-            <div>
-              <strong>{{ item.title }}</strong>
-              <p>{{ item.detail }} · {{ item.createdAt }}</p>
-            </div>
-            <span class="price">¥{{ item.amount }}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel-card">
-        <div class="section-head compact">
-          <h2>我的建议池</h2>
-        </div>
-        <div class="suggestion-list">
-          <div v-for="item in communityStore.suggestions.slice(0, 3)" :key="item.id" class="suggestion-item">
-            <strong>{{ item.content }}</strong>
-            <p>{{ item.status }} · {{ item.createdAt }}</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-block">
-      <div class="section-head">
-        <h2>最近播放与收藏</h2>
-        <span class="section-tip">保留原有听曲能力</span>
-      </div>
-      <div class="track-list">
-        <div v-for="item in recentAndFavoriteTracks" :key="item.id" class="track-item" @click="playTrack(item)">
-          <img :src="item.cover" :alt="item.title" class="cover" />
-          <div class="track-main">
-            <strong>{{ item.title }}</strong>
-            <p>{{ item.artist }} · {{ item.category }}</p>
-          </div>
-          <button class="ghost-btn small">播放</button>
-        </div>
-      </div>
     </section>
   </div>
 </template>
@@ -162,38 +75,70 @@
 <script setup>
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { useCommunityStore } from '../stores/community'
 import { useFavoritesStore } from '../stores/favorites'
-import { usePlayerStore } from '../stores/player'
-import { usePublishStore } from '../stores/publish'
+import { useSettingsStore } from '../stores/settings'
 import { useTicketStore } from '../stores/ticket'
 import { useUserStore } from '../stores/user'
 
 const router = useRouter()
-const communityStore = useCommunityStore()
 const favoritesStore = useFavoritesStore()
-const playerStore = usePlayerStore()
-const publishStore = usePublishStore()
+const settingsStore = useSettingsStore()
 const ticketStore = useTicketStore()
 const userStore = useUserStore()
 
-const recentAndFavoriteTracks = computed(() => {
-  const merged = [...playerStore.recentTracks, ...favoritesStore.favoritesList]
-  const seen = new Set()
-  return merged
-    .filter((item) => {
-      if (!item || seen.has(item.id)) return false
-      seen.add(item.id)
-      return true
-    })
-    .slice(0, 4)
+const accountText = {
+  'opera-fan': { name: '梨园听客', role: '普通用户' },
+  merchant: { name: '水袖文创店', role: '商家账号' },
+  admin: { name: '平台运营员', role: '系统管理员' },
+  teacher: { name: '戏曲教习', role: '教学账号' }
+}
+
+const cleanAccount = computed(() => accountText[settingsStore.currentAccount.id] || settingsStore.currentAccount)
+const paidTicketCount = computed(() => ticketStore.orders.filter((item) => item.status === 'paid').length)
+const isMerchantLike = computed(() => settingsStore.isMerchant || settingsStore.currentAccount.roleType === 'teacher')
+
+const cleanProducts = computed(() => ticketStore.products)
+const cleanMerchantProducts = computed(() => ticketStore.merchantProducts)
+const sellingProducts = computed(() => cleanMerchantProducts.value.filter((item) => item.status === '已上架' || item.sold > 0))
+const soldProducts = computed(() => cleanMerchantProducts.value.filter((item) => item.sold > 0))
+
+const workspaceTitle = computed(() => {
+  if (settingsStore.isAdmin) return '审核与管理'
+  if (isMerchantLike.value) return '商家工作台'
+  return '我的商城'
 })
 
-const playTrack = (item) => {
-  const ok = playerStore.playTrack(item)
-  if (ok === false) {
-    alert('当前正在跟唱练习，请先退出练习后再切换曲目。')
+const workspaceCopy = computed(() => {
+  if (settingsStore.isAdmin) return '处理商品审核、库存和平台商品状态。'
+  if (isMerchantLike.value) return '查看发布商品、在售情况和销售结果。'
+  return '查看已购商品与商品收藏。'
+})
+
+const visibleModules = computed(() => {
+  if (settingsStore.isAdmin) {
+    return [
+      { key: 'reviewing', label: '审核中心', count: ticketStore.listingRequests.length, desc: '处理上下架申请' },
+      { key: 'adminGoods', label: '商品管理', count: cleanProducts.value.length, desc: '维护库存与状态' },
+      { key: 'bought', label: '已购商品', count: userStore.boughtGoods.length, desc: '查看购买记录' },
+      { key: 'goodsFavorites', label: '商品收藏', count: userStore.favoriteGoods.length, desc: '查看收藏商品' }
+    ]
   }
+  if (isMerchantLike.value) {
+    return [
+      { key: 'published', label: '已发布', count: cleanMerchantProducts.value.length, desc: '查看发布商品' },
+      { key: 'selling', label: '出售中', count: sellingProducts.value.length, desc: '跟踪在售商品' },
+      { key: 'sold', label: '卖出', count: soldProducts.value.length, desc: '查看销售结果' },
+      { key: 'bought', label: '已购商品', count: userStore.boughtGoods.length, desc: '查看购买记录' }
+    ]
+  }
+  return [
+    { key: 'bought', label: '已购商品', count: userStore.boughtGoods.length, desc: '查看购买记录' },
+    { key: 'goodsFavorites', label: '商品收藏', count: userStore.favoriteGoods.length, desc: '查看收藏商品' }
+  ]
+})
+
+const openModule = (key) => {
+  router.push(`/profile/workspace/${key}`)
 }
 </script>
 
@@ -203,31 +148,24 @@ const playTrack = (item) => {
 }
 
 .hero-card,
+.workspace-card,
 .stat-card,
-.quick-card,
-.overview-card,
-.goods-item,
-.panel-card,
-.ticket-item,
-.suggestion-item,
-.track-item {
+.module-card,
+.quick-card {
   border-radius: 16px;
   border: 1px solid var(--border-color);
   background: var(--surface-color);
 }
 
 .hero-card,
-.panel-card {
+.workspace-card {
   padding: 16px;
-}
-
-.hero-card {
   margin-bottom: 16px;
 }
 
 .profile-top {
   display: grid;
-  grid-template-columns: 72px 1fr;
+  grid-template-columns: 72px minmax(0, 1fr);
   gap: 14px;
   align-items: start;
 }
@@ -241,23 +179,29 @@ const playTrack = (item) => {
 
 .eyebrow {
   margin: 0 0 8px;
-  color: var(--brand-red);
+  color: var(--brand-green);
   font-size: 12px;
   font-weight: 700;
 }
 
-h1 {
+h1,
+h2 {
   margin: 0;
+}
+
+h1 {
   font-size: 24px;
   line-height: 1.35;
 }
 
+h2 {
+  font-size: 20px;
+}
+
 .hero-copy,
-.goods-item p,
-.ticket-item p,
-.suggestion-item p,
-.track-main p,
-.quick-card span {
+.section-head p,
+.quick-card span,
+.module-card small {
   margin: 8px 0 0;
   color: var(--text-secondary);
   font-size: 13px;
@@ -265,12 +209,8 @@ h1 {
 }
 
 .stats-row,
-.quick-grid,
-.overview-grid,
-.goods-list,
-.ticket-list,
-.suggestion-list,
-.track-list {
+.workspace-grid,
+.quick-grid {
   display: grid;
   gap: 10px;
 }
@@ -281,107 +221,74 @@ h1 {
 }
 
 .stat-card,
-.overview-card {
-  padding: 14px 10px;
+.module-card {
+  min-height: 106px;
+  padding: 14px 8px;
   text-align: center;
 }
 
 .stat-card strong,
-.overview-card strong {
+.module-card strong {
   display: block;
-  font-size: 20px;
+  color: var(--text-main);
+  font-size: 22px;
 }
 
 .stat-card span,
-.overview-card span,
-.section-tip {
+.stat-card small,
+.module-card span,
+.section-head > span {
+  display: block;
   color: var(--text-secondary);
   font-size: 12px;
 }
 
-.quick-grid,
-.overview-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 18px;
+.module-card span {
+  margin-top: 4px;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
 }
 
-.quick-card {
-  padding: 14px;
-  text-align: left;
+.stat-card small {
+  margin-top: 4px;
 }
 
-.quick-card strong {
-  display: block;
-  font-size: 15px;
-}
-
-.section-block {
-  margin-bottom: 18px;
+.stat-card:focus,
+.stat-card:hover,
+.module-card:focus,
+.module-card:hover {
+  border-color: var(--brand-green);
+  background: rgba(47, 109, 98, 0.08);
 }
 
 .section-head {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   gap: 12px;
-  margin-bottom: 10px;
-}
-
-.section-head.compact {
+  align-items: flex-start;
   margin-bottom: 12px;
 }
 
-.section-head h2 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.goods-item,
-.ticket-item,
-.track-item {
-  padding: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-}
-
-.ghost-btn {
-  height: 34px;
-  padding: 0 14px;
+.section-head > span {
+  flex-shrink: 0;
+  min-height: 24px;
+  padding: 0 10px;
   border-radius: 999px;
-  border: 1px solid var(--border-color);
-  background: var(--surface-color);
-  color: var(--text-main);
-  font-size: 12px;
-}
-
-.ghost-btn.small {
-  min-width: 64px;
-}
-
-.dual-grid {
-  display: grid;
-  gap: 10px;
-}
-
-.price {
-  color: var(--brand-red);
+  display: inline-flex;
+  align-items: center;
+  background: var(--panel-muted);
+  color: var(--brand-green);
   font-weight: 700;
 }
 
-.suggestion-item {
-  padding: 12px;
+.workspace-grid,
+.quick-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.cover {
-  width: 56px;
-  height: 56px;
-  border-radius: 12px;
-  object-fit: cover;
-}
-
-.track-main {
-  flex: 1;
+.quick-card {
+  padding: 14px;
+  text-align: left;
 }
 </style>

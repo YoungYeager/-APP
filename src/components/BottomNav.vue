@@ -4,7 +4,7 @@
       <HomeIcon class="icon" />
       <span>首页</span>
     </button>
-    <button class="nav-item" :class="{ active: route.path === '/learn' }" @click="go('/learn')">
+    <button class="nav-item" :class="{ active: route.path.startsWith('/learn') }" @click="go('/learn')">
       <MicIcon class="icon" />
       <span>教学</span>
     </button>
@@ -12,9 +12,13 @@
       <MessageSquareIcon class="icon" />
       <span>互动</span>
     </button>
-    <button class="nav-item" :class="{ active: route.path === '/tickets' }" @click="go('/tickets')">
+    <button class="nav-item" :class="{ active: route.path.startsWith('/tickets') || route.path === '/ticket-wallet' }" @click="go('/tickets')">
       <TicketIcon class="icon" />
       <span>票务</span>
+    </button>
+    <button class="nav-item" :class="{ active: route.path === '/shop' }" @click="go('/shop')">
+      <ShoppingBagIcon class="icon" />
+      <span>商城</span>
     </button>
     <button class="nav-item" :class="{ active: route.path === '/profile' }" @click="go('/profile')">
       <UserIcon class="icon" />
@@ -29,6 +33,7 @@ import {
   Home as HomeIcon,
   MessageSquare as MessageSquareIcon,
   Mic as MicIcon,
+  ShoppingBag as ShoppingBagIcon,
   Ticket as TicketIcon,
   User as UserIcon
 } from 'lucide-vue-next'
@@ -46,14 +51,14 @@ const go = (path) => {
 <style scoped>
 .bottom-nav {
   position: fixed;
-  left: 16px;
-  right: 16px;
+  left: 10px;
+  right: 10px;
   bottom: 12px;
   height: var(--bottom-nav-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 6px;
+  padding: 0 4px;
   background: rgba(255, 250, 245, 0.94);
   border: 1px solid rgba(192, 160, 125, 0.28);
   border-radius: 18px;
@@ -69,9 +74,9 @@ const go = (path) => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 3px;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: 10px;
   border: none;
   background: transparent;
   transition: color 0.2s ease, transform 0.2s ease;
@@ -87,7 +92,7 @@ const go = (path) => {
 }
 
 .icon {
-  width: 20px;
-  height: 20px;
+  width: 19px;
+  height: 19px;
 }
 </style>

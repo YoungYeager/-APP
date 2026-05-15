@@ -1,0 +1,150 @@
+.sub-page {
+  padding: 20px 16px 120px;
+}
+
+.page-head {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.back-btn,
+.section-card,
+.stat-card,
+.row-card,
+.track-card,
+.empty-box {
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  border-radius: 16px;
+}
+
+.back-btn {
+  height: 40px;
+  color: var(--text-main);
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 17px;
+}
+
+.page-head p,
+.section-card p,
+.row-card p,
+.track-card p,
+.meta,
+.empty-box {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.list,
+.stats-grid,
+.tag-row {
+  display: grid;
+  gap: 10px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+
+.stat-card,
+.section-card,
+.row-card,
+.track-card,
+.empty-box {
+  padding: 14px;
+}
+
+.stat-card {
+  text-align: center;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 22px;
+}
+
+.stat-card span,
+.tag {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.row-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.row-card > span {
+  color: var(--brand-red);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.row-card > span.done {
+  color: var(--success-color);
+}
+
+.tag-row {
+  grid-template-columns: repeat(auto-fit, minmax(72px, max-content));
+  margin-top: 12px;
+}
+
+.tag {
+  min-height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--panel-muted);
+}
+
+.track-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.track-card img {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.track-card .primary-btn {
+  grid-column: 1 / -1;
+}
+
+.primary-btn {
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  padding: 0 16px;
+  background: var(--brand-red);
+  color: #fff;
+}
+
+.primary-btn.full {
+  width: 100%;
+}

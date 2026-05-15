@@ -1,0 +1,1 @@
+import{L as e,o as t}from"./_plugin-vue_export-helper-BkeuYIfP.js";import{n}from"./pinia-IotwnXTl.js";var r=n(`social`,()=>{let n=e([]);return{myMoments:n,sortedMoments:t(()=>[...n.value].sort((e,t)=>{let n=new Date(e.createdAt).getTime()||0;return(new Date(t.createdAt).getTime()||0)-n})),addMoment:e=>{n.value.unshift(e)},clearMoments:()=>{n.value=[]}}});export{r as t};

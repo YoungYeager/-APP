@@ -1,190 +1,180 @@
 <template>
   <div class="home-page">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">戏曲学习演发生态原型</p>
-        <h1>从听曲跟唱，升级为教学、互动、票务、创作联动的一体化平台</h1>
-        <p class="hero-text">
-          首页不再只是曲库入口，而是把录播课程、名师互动、角色训练、演出评论、在线售票和文创联动串成完整链路。
-        </p>
-      </div>
-      <div class="hero-summary">
-        <div class="summary-card">
-          <strong>{{ playerStore.mockOperaList.length }}</strong>
-          <span>可听可练曲目</span>
-        </div>
-        <div class="summary-card">
-          <strong>{{ learnStore.courseSeries.length }}</strong>
-          <span>教学课程包</span>
-        </div>
-        <div class="summary-card">
-          <strong>{{ ticketStore.performances.length }}</strong>
-          <span>在线售票场次</span>
-        </div>
-      </div>
-    </section>
+    <button class="search-entry" @click="router.push('/search')">
+      <SearchIcon :size="18" />
+      <span>搜索曲目、角色、剧种、演员</span>
+    </button>
 
-    <section class="service-grid">
-      <button class="service-card" @click="router.push('/learn')">
-        <MicIcon :size="20" />
-        <strong>教学中心</strong>
-        <span>录播课程、干音训练、角色跟唱和多维评分</span>
-      </button>
-      <button class="service-card" @click="router.push('/community')">
-        <MessageSquareIcon :size="20" />
-        <strong>互动社区</strong>
-        <span>演出评论、演员评分、跟唱作品和建议反馈</span>
-      </button>
-      <button class="service-card" @click="router.push('/tickets')">
-        <TicketIcon :size="20" />
-        <strong>票务商城</strong>
-        <span>在线选座、多人拼座、购票联动文创周边</span>
-      </button>
-      <button class="service-card" @click="router.push('/publish')">
-        <UploadCloudIcon :size="20" />
-        <strong>创作上架</strong>
-        <span>作品发布、内容上架、周边管理与运营联动</span>
-      </button>
-    </section>
-
-    <section class="section-block">
-      <div class="section-head">
-        <h2>教学主线</h2>
-        <button class="text-btn" @click="router.push('/learn')">进入教学页</button>
-      </div>
-      <div class="course-list">
-        <article v-for="course in learnStore.courseSeries" :key="course.id" class="course-card">
-          <div class="course-top">
-            <span class="tag">{{ course.level }}</span>
-            <span class="tag muted">{{ course.duration }}</span>
-          </div>
-          <h3>{{ course.title }}</h3>
-          <p>{{ course.focus }}</p>
-          <div class="course-meta">{{ course.teacher }} · {{ course.lessons }} 节</div>
+    <section class="banner-strip" aria-label="戏曲推荐轮播">
+      <div
+        ref="bannerTrackRef"
+        class="banner-track"
+        @scroll="handleBannerScroll"
+        @pointerdown="handleBannerPointerDown"
+        @pointermove="handleBannerPointerMove"
+        @pointerup="handleBannerPointerUp"
+        @pointercancel="handleBannerPointerUp"
+        @mouseenter="pauseBanner"
+        @mouseleave="resumeBanner"
+      >
+        <article v-for="item in banners" :key="item.id" class="banner-card" @click="goBanner(item)">
+          <span>{{ item.kicker }}</span>
+          <h1>{{ item.title }}</h1>
+          <p>{{ item.desc }}</p>
         </article>
       </div>
+      <div class="banner-dots" aria-hidden="true">
+        <span v-for="(item, index) in banners" :key="item.id" :class="{ active: activeBannerIndex === index }"></span>
+      </div>
     </section>
 
-    <section class="section-block dual-grid">
-      <div class="panel-card">
-        <div class="section-head compact">
-          <h2>名师在线教学与互动</h2>
-        </div>
-        <div class="stack-list">
-          <div v-for="master in learnStore.masters" :key="master.id" class="stack-item">
-            <div>
-              <strong>{{ master.name }}</strong>
-              <p>{{ master.specialty }}</p>
-            </div>
-            <div class="item-side">
-              <span>{{ master.time }}</span>
-              <span>{{ master.quota }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="panel-card">
-        <div class="section-head compact">
-          <h2>训练能力矩阵</h2>
-        </div>
-        <div class="stack-list">
-          <div v-for="drill in learnStore.drills" :key="drill.id" class="stack-item">
-            <div>
-              <strong>{{ drill.title }}</strong>
-              <p>{{ drill.description }}</p>
-            </div>
-            <div class="tag-row">
-              <span v-for="tag in drill.tags" :key="tag" class="tag">{{ tag }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section class="category-strip">
+      <button
+        v-for="category in categories"
+        :key="category"
+        class="category-chip"
+        :class="{ active: activeCategory === category }"
+        @click="activeCategory = category"
+      >
+        {{ category }}
+      </button>
     </section>
 
     <section class="section-block">
       <div class="section-head">
-        <h2>学唱曲目</h2>
-        <button class="text-btn" @click="router.push('/learn')">管理学唱目录</button>
+        <h2>戏曲目录</h2>
+        <button class="text-btn" @click="router.push('/learn/catalog')">学唱目录</button>
       </div>
       <div class="track-list">
-        <article v-for="item in featuredTracks" :key="item.id" class="track-card">
-          <img :src="item.cover" :alt="item.title" class="cover" />
-          <div class="track-main" @click="handlePlay(item)">
-            <h3>{{ item.title }}</h3>
-            <p>{{ item.artist }} · {{ item.category }}</p>
-            <div class="tag-row">
-              <span class="tag">分段 {{ item.segments.length }}</span>
-              <span class="tag">{{ item.mediaType === 'video' ? '视频' : '音频' }}</span>
-            </div>
+        <article v-for="track in catalogTracks" :key="track.id" class="track-card">
+          <img :src="track.cover" :alt="track.title" class="cover" @click="playTrack(track)" />
+          <div class="track-main" @click="router.push(`/learn/track/${track.id}`)">
+            <span class="tag">{{ track.category }}</span>
+            <h3>{{ track.title }}</h3>
+            <p>{{ track.artist }} · {{ getTrackRoles(track) }}</p>
           </div>
           <div class="actions">
-            <button class="icon-btn" @click.stop="favoritesStore.toggleFavorite(item)">
-              <HeartIcon :size="16" :fill="favoritesStore.isFavorite(item.id) ? 'currentColor' : 'none'" />
+            <button class="icon-btn" :aria-label="favoritesStore.isFavorite(track.id) ? '取消收藏' : '收藏'" @click.stop="favoritesStore.toggleFavorite(track)">
+              <HeartIcon :size="17" :fill="favoritesStore.isFavorite(track.id) ? 'currentColor' : 'none'" />
             </button>
-            <button class="pill-btn" @click.stop="toggleLearn(item.id)">
-              {{ playerStore.isTrackInLearn(item.id) ? '已加入' : '加入学唱' }}
+            <button class="pill-btn" @click.stop="toggleLearn(track.id)">
+              {{ playerStore.isTrackInLearn(track.id) ? '已加入' : '加入学唱' }}
             </button>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="section-block dual-grid">
-      <div class="panel-card accent">
-        <div class="section-head compact">
-          <h2>票务联动</h2>
-          <button class="text-btn on-dark" @click="router.push('/tickets')">立即选座</button>
-        </div>
-        <h3 class="highlight-title">{{ ticketStore.currentPerformance.title }}</h3>
-        <p class="highlight-copy">
-          {{ ticketStore.currentPerformance.date }} · {{ ticketStore.currentPerformance.venue }} · 余票
-          {{ ticketStore.currentPerformance.seatsLeft }}
-        </p>
-      </div>
-      <div class="panel-card">
-        <div class="section-head compact">
-          <h2>商城热卖</h2>
-        </div>
-        <div class="stack-list">
-          <div v-for="item in ticketStore.products.slice(0, 3)" :key="item.id" class="stack-item">
-            <div>
-              <strong>{{ item.title }}</strong>
-              <p>{{ item.type }} · 已售 {{ item.sold }}</p>
-            </div>
-            <div class="item-side price">¥{{ item.price }}</div>
-          </div>
-        </div>
       </div>
     </section>
   </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import {
-  Heart as HeartIcon,
-  MessageSquare as MessageSquareIcon,
-  Mic as MicIcon,
-  Ticket as TicketIcon,
-  UploadCloud as UploadCloudIcon
-} from 'lucide-vue-next'
+import { Heart as HeartIcon, Search as SearchIcon } from 'lucide-vue-next'
 import { useFavoritesStore } from '../stores/favorites'
-import { useLearnStore } from '../stores/learn'
 import { usePlayerStore } from '../stores/player'
-import { useTicketStore } from '../stores/ticket'
 
 const router = useRouter()
 const playerStore = usePlayerStore()
 const favoritesStore = useFavoritesStore()
-const learnStore = useLearnStore()
-const ticketStore = useTicketStore()
+const activeCategory = ref('全部')
+const activeBannerIndex = ref(0)
+const bannerTrackRef = ref(null)
+const isBannerInteracting = ref(false)
+const didBannerDrag = ref(false)
+let bannerTimer = null
+let bannerPointerStartX = 0
 
-const featuredTracks = computed(() => playerStore.mockOperaList.slice(0, 4))
+const banners = [
+  {
+    id: 'classic',
+    kicker: '今日推荐',
+    title: '从经典唱段开始学唱',
+    desc: '牡丹亭、女驸马、穆桂英挂帅等曲目已加入曲库。',
+    to: '/learn/catalog'
+  },
+  {
+    id: 'practice',
+    kicker: '跟唱练习',
+    title: '按段落练，唱完就复盘',
+    desc: '进入曲目详情，选择“练这一段”即可跳到对应唱段。',
+    to: '/learn'
+  },
+  {
+    id: 'performance',
+    kicker: '演出联动',
+    title: '听曲、学唱、看演出',
+    desc: '从戏曲内容延伸到票务、社区和文创。',
+    to: '/tickets'
+  }
+]
 
-const handlePlay = (item) => {
-  const ok = playerStore.playTrack(item)
+const categories = computed(() => ['全部', ...new Set(playerStore.mockOperaList.map((track) => track.category).filter(Boolean))])
+
+const catalogTracks = computed(() => {
+  const tracks = playerStore.mockOperaList
+  return activeCategory.value === '全部' ? tracks : tracks.filter((track) => track.category === activeCategory.value)
+})
+
+const getTrackRoles = (track) => {
+  const roles = [...new Set((track.segments || []).map((segment) => segment.role).filter(Boolean))]
+  return roles.join(' / ') || '未分角色'
+}
+
+const scrollToBanner = (index) => {
+  const track = bannerTrackRef.value
+  if (!track) return
+  const target = track.children[index]
+  activeBannerIndex.value = index
+  track.scrollTo({ left: target?.offsetLeft || 0, behavior: 'smooth' })
+}
+
+const nextBanner = () => {
+  if (isBannerInteracting.value) return
+  scrollToBanner((activeBannerIndex.value + 1) % banners.length)
+}
+
+const pauseBanner = () => {
+  isBannerInteracting.value = true
+}
+
+const resumeBanner = () => {
+  isBannerInteracting.value = false
+}
+
+const handleBannerScroll = () => {
+  const track = bannerTrackRef.value
+  if (!track) return
+  const positions = Array.from(track.children).map((item) => Math.abs(item.offsetLeft - track.scrollLeft))
+  activeBannerIndex.value = positions.indexOf(Math.min(...positions))
+}
+
+const handleBannerPointerDown = (event) => {
+  pauseBanner()
+  didBannerDrag.value = false
+  bannerPointerStartX = event.clientX
+}
+
+const handleBannerPointerMove = (event) => {
+  if (Math.abs(event.clientX - bannerPointerStartX) > 8) {
+    didBannerDrag.value = true
+  }
+}
+
+const handleBannerPointerUp = () => {
+  window.setTimeout(() => {
+    didBannerDrag.value = false
+    resumeBanner()
+  }, 180)
+}
+
+const goBanner = (item) => {
+  if (didBannerDrag.value) return
+  router.push(item.to)
+}
+
+const playTrack = (track) => {
+  const ok = playerStore.playTrack(track)
   if (ok === false) {
     alert('当前正在跟唱练习，请先退出练习后再切换曲目。')
   }
@@ -197,107 +187,135 @@ const toggleLearn = (trackId) => {
   }
   playerStore.addTrackToLearn(trackId)
 }
+
+onMounted(() => {
+  bannerTimer = window.setInterval(nextBanner, 3000)
+})
+
+onBeforeUnmount(() => {
+  if (bannerTimer) window.clearInterval(bannerTimer)
+})
 </script>
 
 <style scoped>
 .home-page {
-  padding: 20px 16px 120px;
+  padding: 16px 16px 120px;
 }
 
-.hero,
-.service-card,
-.course-card,
-.panel-card,
+.search-entry,
+.banner-card,
 .track-card {
   border-radius: 16px;
   border: 1px solid var(--border-color);
   background: var(--surface-color);
 }
 
-.hero {
-  padding: 18px;
-  margin-bottom: 18px;
-  background:
-    linear-gradient(135deg, rgba(159, 47, 36, 0.1), rgba(199, 154, 93, 0.16)),
-    var(--surface-color);
+.search-entry {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  text-align: left;
+  font-size: 14px;
 }
 
-.eyebrow {
-  margin: 0 0 8px;
+.banner-strip {
+  margin: 16px 0 14px;
+}
+
+.banner-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.banner-track::-webkit-scrollbar {
+  display: none;
+}
+
+.banner-card {
+  min-height: 156px;
+  padding: 16px;
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  scroll-snap-align: start;
+  background:
+    linear-gradient(135deg, rgba(159, 47, 36, 0.08), rgba(47, 109, 98, 0.08)),
+    var(--surface-color);
+  cursor: pointer;
+}
+
+.banner-card span {
   font-size: 12px;
   font-weight: 700;
   color: var(--brand-red);
 }
 
-h1 {
-  margin: 0;
-  font-size: 25px;
+.banner-card h1 {
+  margin: 8px 0 0;
+  font-size: 22px;
   line-height: 1.35;
 }
 
-.hero-text {
-  margin: 12px 0 0;
-  color: var(--text-secondary);
-  line-height: 1.75;
-  font-size: 14px;
-}
-
-.hero-summary {
-  margin-top: 16px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.summary-card {
-  padding: 12px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.64);
-}
-
-.summary-card strong {
-  display: block;
-  font-size: 20px;
-}
-
-.summary-card span {
-  font-size: 12px;
-  color: var(--text-secondary);
-}
-
-.service-grid,
-.course-list,
-.track-list,
-.stack-list {
-  display: grid;
-  gap: 10px;
-}
-
-.service-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 18px;
-}
-
-.service-card {
-  padding: 14px;
-  text-align: left;
-  display: grid;
-  gap: 8px;
-}
-
-.service-card strong {
-  font-size: 15px;
-}
-
-.service-card span,
-.course-card p,
-.track-main p,
-.stack-item p,
-.highlight-copy {
+.banner-card p {
+  margin: 10px 0 0;
   color: var(--text-secondary);
   font-size: 13px;
-  line-height: 1.6;
-  margin: 0;
+  line-height: 1.7;
+}
+
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.banner-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(47, 109, 98, 0.22);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.banner-dots span.active {
+  width: 18px;
+  background: var(--brand-green);
+}
+
+.category-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+  padding-bottom: 2px;
+}
+
+.category-chip {
+  flex: 0 0 auto;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.category-chip.active {
+  border-color: var(--brand-red);
+  background: rgba(159, 47, 36, 0.08);
+  color: var(--brand-red);
 }
 
 .section-block {
@@ -312,106 +330,39 @@ h1 {
   margin-bottom: 10px;
 }
 
-.section-head.compact {
-  margin-bottom: 12px;
+.section-head h2,
+.track-main h3 {
+  margin: 0;
 }
 
 .section-head h2 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.text-btn,
-.pill-btn,
-.icon-btn {
-  border-radius: 999px;
+  font-size: 20px;
 }
 
 .text-btn {
   border: none;
   background: transparent;
-  color: var(--brand-red);
+  color: var(--brand-green);
   font-size: 13px;
 }
 
-.course-card,
-.panel-card,
-.track-card {
-  padding: 14px;
-}
-
-.course-top,
-.tag-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.course-card h3,
-.track-main h3,
-.highlight-title {
-  margin: 8px 0 6px;
-  font-size: 16px;
-}
-
-.course-meta {
-  margin-top: 8px;
-  font-size: 12px;
-  color: var(--text-tertiary);
-}
-
-.tag {
-  display: inline-flex;
-  align-items: center;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: var(--panel-muted);
-  color: var(--text-secondary);
-  font-size: 11px;
-}
-
-.tag.muted {
-  background: rgba(47, 109, 98, 0.12);
-  color: var(--brand-green);
-}
-
-.dual-grid {
+.track-list {
   display: grid;
-  gap: 10px;
-}
-
-.stack-item {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--panel-muted);
-}
-
-.item-side {
-  text-align: right;
-  color: var(--text-secondary);
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.price {
-  color: var(--brand-red);
-  font-weight: 700;
-}
-
-.track-card {
-  display: grid;
-  grid-template-columns: 64px 1fr;
   gap: 12px;
 }
 
+.track-card {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+}
+
 .cover {
-  width: 64px;
-  height: 64px;
-  border-radius: 12px;
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
   object-fit: cover;
 }
 
@@ -419,38 +370,54 @@ h1 {
   min-width: 0;
 }
 
+.track-main h3 {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.track-main p {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.tag {
+  min-height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  background: var(--panel-muted);
+  color: var(--brand-green);
+  font-size: 11px;
+}
+
 .actions {
-  grid-column: 1 / -1;
+  grid-column: 2;
   display: flex;
   justify-content: flex-end;
   gap: 8px;
 }
 
+.icon-btn,
+.pill-btn {
+  height: 36px;
+  border-radius: 999px;
+}
+
 .icon-btn {
   width: 36px;
-  height: 36px;
   border: 1px solid var(--border-color);
   background: var(--surface-color);
-  color: var(--brand-red);
+  color: var(--brand-green);
 }
 
 .pill-btn {
-  min-width: 96px;
-  height: 36px;
+  min-width: 88px;
   border: none;
   padding: 0 14px;
-  background: var(--brand-red);
+  background: var(--brand-green);
   color: #fff;
-  font-size: 12px;
-}
-
-.panel-card.accent {
-  background: linear-gradient(135deg, rgba(159, 47, 36, 0.9), rgba(93, 39, 24, 0.92));
-  color: #fff;
-}
-
-.panel-card.accent .highlight-copy,
-.panel-card.accent .text-btn.on-dark {
-  color: rgba(255, 255, 255, 0.86);
 }
 </style>

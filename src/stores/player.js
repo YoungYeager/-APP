@@ -1,5 +1,5 @@
+import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
 
 const makeOperaCover = (title, subtitle, startColor, endColor) => {
   const svg = `
@@ -32,15 +32,21 @@ const buildDefaultSegments = (duration, roleLabel = '未分角色') => {
   return [
     { id: 'auto-1', name: '第一段', start: 0, end: unit, role: roleLabel, lyricText: '导入后可编辑唱词片段 1' },
     { id: 'auto-2', name: '第二段', start: unit, end: unit * 2, role: roleLabel, lyricText: '导入后可编辑唱词片段 2' },
-    { id: 'auto-3', name: '第三段', start: unit * 2, end: Math.min(safeDuration, unit * 3), role: roleLabel, lyricText: '导入后可编辑唱词片段 3' }
+    {
+      id: 'auto-3',
+      name: '第三段',
+      start: unit * 2,
+      end: Math.min(safeDuration, unit * 3),
+      role: roleLabel,
+      lyricText: '导入后可编辑唱词片段 3'
+    }
   ]
 }
 
-// 假数据：戏曲列表
 const mockOperaList = [
   {
     id: 1,
-    title: '穆桂英挂帅 (猛听得金鼓响)',
+    title: '穆桂英挂帅（猛听得金鼓响）',
     artist: '梅兰芳',
     category: '京剧',
     mediaType: 'audio',
@@ -66,7 +72,7 @@ const mockOperaList = [
   },
   {
     id: 2,
-    title: '牡丹亭·惊梦 (原来姹紫嫣红开遍)',
+    title: '牡丹亭·惊梦（原来姹紫嫣红开遍）',
     artist: '张继青',
     category: '昆曲',
     mediaType: 'video',
@@ -92,7 +98,7 @@ const mockOperaList = [
   },
   {
     id: 3,
-    title: '女驸马 (谁料皇榜中状元)',
+    title: '女驸马（谁料皇榜中状元）',
     artist: '韩再芬',
     category: '黄梅戏',
     mediaType: 'audio',
@@ -107,13 +113,13 @@ const mockOperaList = [
       { time: 4, text: '为救李郎离家园' },
       { time: 10, text: '谁料皇榜中状元' },
       { time: 18, text: '中状元着红袍' },
-      { time: 24, text: '帽插宫花好啊好新鲜' }
+      { time: 24, text: '帽插宫花好呀好新鲜' }
     ],
     segments: [
       { id: 'h1', name: '起句', start: 4, end: 10, role: '旦', lyricText: '为救李郎离家园' },
       { id: 'h2', name: '承句', start: 10, end: 18, role: '旦', lyricText: '谁料皇榜中状元' },
       { id: 'h3', name: '转句', start: 18, end: 24, role: '旦', lyricText: '中状元着红袍' },
-      { id: 'h4', name: '收句', start: 24, end: 31, role: '旦', lyricText: '帽插宫花好啊好新鲜' }
+      { id: 'h4', name: '收句', start: 24, end: 31, role: '旦', lyricText: '帽插宫花好呀好新鲜' }
     ]
   },
   {
@@ -144,6 +150,136 @@ const mockOperaList = [
   }
 ]
 
+const realOperaCases = [
+  {
+    id: 101,
+    title: '牡丹亭·游园',
+    artist: '杜丽娘',
+    category: '昆曲',
+    mediaType: 'video',
+    mediaUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+    accompanimentUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+    cover: makeOperaCover('牡丹亭', '昆曲·旦', '#7C3AED', '#DB2777'),
+    sourceType: 'public-demo',
+    sourceUrl: 'https://www.w3schools.com/html/html5_video.asp',
+    licenseNote: '原型演示曲目，音视频使用公开示例素材占位',
+    lyrics: [
+      { time: 0, text: '原来姹紫嫣红开遍' },
+      { time: 8, text: '似这般都付与断井颓垣' },
+      { time: 16, text: '良辰美景奈何天' },
+      { time: 24, text: '赏心乐事谁家院' }
+    ],
+    segments: [
+      { id: 'mdt-1', name: '起句', start: 0, end: 8, role: '旦', lyricText: '原来姹紫嫣红开遍' },
+      { id: 'mdt-2', name: '承句', start: 8, end: 16, role: '旦', lyricText: '似这般都付与断井颓垣' },
+      { id: 'mdt-3', name: '转句', start: 16, end: 24, role: '旦', lyricText: '良辰美景奈何天' },
+      { id: 'mdt-4', name: '收句', start: 24, end: 32, role: '旦', lyricText: '赏心乐事谁家院' }
+    ]
+  },
+  {
+    id: 102,
+    title: '女驸马·谁料皇榜中状元',
+    artist: '冯素珍',
+    category: '黄梅戏',
+    mediaType: 'audio',
+    mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    accompanimentUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3',
+    cover: makeOperaCover('女驸马', '黄梅戏·旦', '#6D28D9', '#9333EA'),
+    sourceType: 'public-demo',
+    sourceUrl: 'https://www.soundhelix.com/audio-examples',
+    licenseNote: '原型演示曲目，音频使用公开示例素材占位',
+    lyrics: [
+      { time: 0, text: '为救李郎离家园' },
+      { time: 8, text: '谁料皇榜中状元' },
+      { time: 16, text: '中状元着红袍' },
+      { time: 24, text: '帽插宫花好新鲜' }
+    ],
+    segments: [
+      { id: 'nfm-1', name: '起句', start: 0, end: 8, role: '旦', lyricText: '为救李郎离家园' },
+      { id: 'nfm-2', name: '承句', start: 8, end: 16, role: '旦', lyricText: '谁料皇榜中状元' },
+      { id: 'nfm-3', name: '转句', start: 16, end: 24, role: '旦', lyricText: '中状元着红袍' },
+      { id: 'nfm-4', name: '收句', start: 24, end: 32, role: '旦', lyricText: '帽插宫花好新鲜' }
+    ]
+  },
+  {
+    id: 103,
+    title: '穆桂英挂帅·猛听得金鼓响',
+    artist: '穆桂英',
+    category: '京剧',
+    mediaType: 'audio',
+    mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    accompanimentUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3',
+    cover: makeOperaCover('穆桂英', '京剧·旦', '#BE123C', '#F97316'),
+    sourceType: 'public-demo',
+    sourceUrl: 'https://www.soundhelix.com/audio-examples',
+    licenseNote: '原型演示曲目，音频使用公开示例素材占位',
+    lyrics: [
+      { time: 0, text: '猛听得金鼓响' },
+      { time: 8, text: '画角声震' },
+      { time: 16, text: '唤起我破天门壮志凌云' },
+      { time: 24, text: '想当年桃花马上威风凛凛' }
+    ],
+    segments: [
+      { id: 'mgy-1', name: '起句', start: 0, end: 8, role: '旦', lyricText: '猛听得金鼓响' },
+      { id: 'mgy-2', name: '承句', start: 8, end: 16, role: '旦', lyricText: '画角声震' },
+      { id: 'mgy-3', name: '转句', start: 16, end: 24, role: '旦', lyricText: '唤起我破天门壮志凌云' },
+      { id: 'mgy-4', name: '收句', start: 24, end: 32, role: '旦', lyricText: '想当年桃花马上威风凛凛' }
+    ]
+  },
+  {
+    id: 104,
+    title: '梁祝·十八相送',
+    artist: '梁山伯 / 祝英台',
+    category: '越剧',
+    mediaType: 'video',
+    mediaUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+    accompanimentUrl: 'https://www.w3schools.com/html/mov_bbb.mp4',
+    cover: makeOperaCover('梁祝', '越剧·生旦', '#047857', '#0EA5E9'),
+    sourceType: 'public-demo',
+    sourceUrl: 'https://www.w3schools.com/html/html5_video.asp',
+    licenseNote: '原型演示曲目，音视频使用公开示例素材占位',
+    lyrics: [
+      { time: 0, text: '一路相送到长亭' },
+      { time: 8, text: '同窗情意记心间' },
+      { time: 16, text: '欲言又止难开口' },
+      { time: 24, text: '山水依依别意深' }
+    ],
+    segments: [
+      { id: 'lz-1', name: '山伯起句', start: 0, end: 8, role: '生', lyricText: '一路相送到长亭' },
+      { id: 'lz-2', name: '英台承句', start: 8, end: 16, role: '旦', lyricText: '同窗情意记心间' },
+      { id: 'lz-3', name: '山伯转句', start: 16, end: 24, role: '生', lyricText: '欲言又止难开口' },
+      { id: 'lz-4', name: '英台收句', start: 24, end: 32, role: '旦', lyricText: '山水依依别意深' }
+    ]
+  },
+  {
+    id: 105,
+    title: '空城计·我正在城楼观山景',
+    artist: '诸葛亮',
+    category: '京剧',
+    mediaType: 'audio',
+    mediaUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    accompanimentUrl: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3',
+    cover: makeOperaCover('空城计', '京剧·老生', '#1D4ED8', '#0F172A'),
+    sourceType: 'public-demo',
+    sourceUrl: 'https://www.soundhelix.com/audio-examples',
+    licenseNote: '原型演示曲目，音频使用公开示例素材占位',
+    lyrics: [
+      { time: 0, text: '我正在城楼观山景' },
+      { time: 8, text: '耳听得城外乱纷纷' },
+      { time: 16, text: '旌旗招展空翻影' },
+      { time: 24, text: '却原来是司马发来的兵' }
+    ],
+    segments: [
+      { id: 'kcj-1', name: '起句', start: 0, end: 8, role: '老生', lyricText: '我正在城楼观山景' },
+      { id: 'kcj-2', name: '承句', start: 8, end: 16, role: '老生', lyricText: '耳听得城外乱纷纷' },
+      { id: 'kcj-3', name: '转句', start: 16, end: 24, role: '老生', lyricText: '旌旗招展空翻影' },
+      { id: 'kcj-4', name: '收句', start: 24, end: 32, role: '老生', lyricText: '却原来是司马发来的兵' }
+    ]
+  }
+]
+
+mockOperaList.push(...realOperaCases)
+
 const RECENT_STORAGE_KEY = 'xiqu-recent-plays-v1'
 const PLAYED_IDS_STORAGE_KEY = 'xiqu-played-track-ids-v1'
 const MAX_RECENT = 30
@@ -153,29 +289,25 @@ export const usePlayerStore = defineStore('player', () => {
   const isPlaying = ref(false)
   const isFullScreen = ref(false)
   const currentTime = ref(0)
-  const duration = ref(180) // 模拟 3分钟
+  const duration = ref(180)
   const volume = ref(0.8)
-  const playbackLock = ref('none') // 'none' | 'sing-practice'
+  const playbackLock = ref('none')
   const lockTrackId = ref(null)
-  const singBgmMode = ref('original') // original | accompaniment
-  const playingMode = ref('normal') // normal: 正常, sing: 跟唱, role: 选角
-  const selectedRoleName = ref('') // 用户选择跟唱的角色名称
+  const singBgmMode = ref('original')
+  const playingMode = ref('normal')
+  const selectedRoleName = ref('')
   const selectedSegmentId = ref('')
   const segmentLoopEnabled = ref(false)
   const importedTrackIds = ref([])
-  const learnTrackIds = ref([1, 3])
+  const learnTrackIds = ref([1, 3, 101, 102, 103, 104, 105])
   const learnProgress = ref({})
-  /** 近期播放：按时间倒序，同曲目只保留最近一次 */
   const recentPlayLog = ref([])
-  /** 累计听过的不同曲目 id（用于「听戏」统计） */
   const playedTrackIdsUnique = ref([])
 
   const loadRecentFromStorage = () => {
     try {
       const raw = localStorage.getItem(RECENT_STORAGE_KEY)
-      if (!raw) {
-        return
-      }
+      if (!raw) return
       const parsed = JSON.parse(raw)
       if (Array.isArray(parsed)) {
         recentPlayLog.value = parsed.filter(
@@ -198,9 +330,7 @@ export const usePlayerStore = defineStore('player', () => {
   const loadPlayedIdsFromStorage = () => {
     try {
       const raw = localStorage.getItem(PLAYED_IDS_STORAGE_KEY)
-      if (!raw) {
-        return
-      }
+      if (!raw) return
       const parsed = JSON.parse(raw)
       if (Array.isArray(parsed)) {
         playedTrackIdsUnique.value = parsed.filter((id) => typeof id === 'number')
@@ -223,11 +353,9 @@ export const usePlayerStore = defineStore('player', () => {
 
   const recordPlayHistory = (trackId) => {
     const id = Number(trackId)
-    if (!Number.isFinite(id)) {
-      return
-    }
+    if (!Number.isFinite(id)) return
     const now = Date.now()
-    const rest = recentPlayLog.value.filter((r) => r.trackId !== id)
+    const rest = recentPlayLog.value.filter((item) => item.trackId !== id)
     recentPlayLog.value = [{ trackId: id, playedAt: now }, ...rest].slice(0, MAX_RECENT)
     saveRecentToStorage()
     if (!playedTrackIdsUnique.value.includes(id)) {
@@ -243,9 +371,9 @@ export const usePlayerStore = defineStore('player', () => {
 
   const recentTracks = computed(() =>
     recentPlayLog.value
-      .map((r) => {
-        const t = mockOperaList.find((x) => x.id === r.trackId)
-        return t ? { ...t, _playedAt: r.playedAt } : null
+      .map((item) => {
+        const track = mockOperaList.find((x) => x.id === item.trackId)
+        return track ? { ...track, _playedAt: item.playedAt } : null
       })
       .filter(Boolean)
   )
@@ -253,33 +381,28 @@ export const usePlayerStore = defineStore('player', () => {
   const uniquePlayedTrackCount = computed(() => playedTrackIdsUnique.value.length)
 
   const availableRoles = computed(() => {
-    const segments = currentTrack.value?.segments || []
-    const roles = segments.map(item => item.role).filter(Boolean)
+    const roles = (currentTrack.value?.segments || []).map((item) => item.role).filter(Boolean)
     return [...new Set(roles)]
   })
 
   const filteredSegments = computed(() => {
     const segments = currentTrack.value?.segments || []
-    if (!selectedRoleName.value) {
-      return segments
-    }
-    return segments.filter(item => item.role === selectedRoleName.value)
+    if (!selectedRoleName.value) return segments
+    return segments.filter((item) => item.role === selectedRoleName.value)
   })
 
   const currentSegment = computed(() => {
     const list = filteredSegments.value
-    if (!list.length) {
-      return null
-    }
-    return list.find(item => item.id === selectedSegmentId.value) || list[0]
+    if (!list.length) return null
+    return list.find((item) => item.id === selectedSegmentId.value) || list[0]
   })
 
   const learnTrackList = computed(() => {
-    const list = mockOperaList.filter(item => learnTrackIds.value.includes(item.id))
+    const list = mockOperaList.filter((item) => learnTrackIds.value.includes(item.id))
     return list.sort((a, b) => {
-      const pa = learnProgress.value[a.id]?.lastPracticedAt || 0
-      const pb = learnProgress.value[b.id]?.lastPracticedAt || 0
-      return pb - pa
+      const aTime = learnProgress.value[a.id]?.lastPracticedAt || 0
+      const bTime = learnProgress.value[b.id]?.lastPracticedAt || 0
+      return bTime - aTime
     })
   })
 
@@ -289,9 +412,7 @@ export const usePlayerStore = defineStore('player', () => {
 
   const setVolume = (value) => {
     const parsed = Number(value)
-    if (Number.isNaN(parsed)) {
-      return
-    }
+    if (Number.isNaN(parsed)) return
     volume.value = Math.min(1, Math.max(0, parsed))
   }
 
@@ -301,13 +422,9 @@ export const usePlayerStore = defineStore('player', () => {
   }
 
   const canSwitchTrack = (nextTrack) => {
-    if (playbackLock.value !== 'sing-practice') {
-      return true
-    }
+    if (playbackLock.value !== 'sing-practice') return true
     const ownerId = lockTrackId.value
-    if (!ownerId || !nextTrack?.id) {
-      return false
-    }
+    if (!ownerId || !nextTrack?.id) return false
     return Number(nextTrack.id) === Number(ownerId)
   }
 
@@ -316,19 +433,15 @@ export const usePlayerStore = defineStore('player', () => {
   }
 
   const getTrackMediaUrl = (track) => {
-    if (!track) {
-      return ''
-    }
+    if (!track) return ''
     if (playingMode.value === 'sing' && singBgmMode.value === 'accompaniment') {
       return track.accompanimentUrl || track.mediaUrl
     }
     return track.mediaUrl
   }
-  
+
   const playTrack = (track) => {
-    if (!canSwitchTrack(track)) {
-      return false
-    }
+    if (!canSwitchTrack(track)) return false
     currentTrack.value = track
     isPlaying.value = true
     currentTime.value = 0
@@ -340,20 +453,16 @@ export const usePlayerStore = defineStore('player', () => {
 
   const playPrevTrack = () => {
     const list = mockOperaList
-    if (!list.length || !currentTrack.value) {
-      return
-    }
-    const currentIndex = list.findIndex(item => item.id === currentTrack.value.id)
+    if (!list.length || !currentTrack.value) return
+    const currentIndex = list.findIndex((item) => item.id === currentTrack.value.id)
     const targetIndex = currentIndex <= 0 ? list.length - 1 : currentIndex - 1
     playTrack(list[targetIndex])
   }
 
   const playNextTrack = () => {
     const list = mockOperaList
-    if (!list.length || !currentTrack.value) {
-      return
-    }
-    const currentIndex = list.findIndex(item => item.id === currentTrack.value.id)
+    if (!list.length || !currentTrack.value) return
+    const currentIndex = list.findIndex((item) => item.id === currentTrack.value.id)
     const targetIndex = currentIndex === -1 || currentIndex === list.length - 1 ? 0 : currentIndex + 1
     playTrack(list[targetIndex])
   }
@@ -373,13 +482,17 @@ export const usePlayerStore = defineStore('player', () => {
   const setPlayingMode = (mode, role = '') => {
     playingMode.value = mode
     selectedRoleName.value = role || ''
-    const list = role ? (currentTrack.value?.segments || []).filter(item => item.role === role) : (currentTrack.value?.segments || [])
+    const list = role
+      ? (currentTrack.value?.segments || []).filter((item) => item.role === role)
+      : currentTrack.value?.segments || []
     selectedSegmentId.value = list[0]?.id || ''
   }
 
   const setSelectedRole = (role = '') => {
     selectedRoleName.value = role
-    const list = role ? (currentTrack.value?.segments || []).filter(item => item.role === role) : (currentTrack.value?.segments || [])
+    const list = role
+      ? (currentTrack.value?.segments || []).filter((item) => item.role === role)
+      : currentTrack.value?.segments || []
     selectedSegmentId.value = list[0]?.id || ''
   }
 
@@ -393,10 +506,8 @@ export const usePlayerStore = defineStore('player', () => {
 
   const playPrevSegment = () => {
     const list = filteredSegments.value
-    if (!list.length) {
-      return
-    }
-    const currentIndex = list.findIndex(item => item.id === selectedSegmentId.value)
+    if (!list.length) return
+    const currentIndex = list.findIndex((item) => item.id === selectedSegmentId.value)
     const nextIndex = currentIndex <= 0 ? list.length - 1 : currentIndex - 1
     selectedSegmentId.value = list[nextIndex].id
     currentTime.value = list[nextIndex].start
@@ -404,27 +515,23 @@ export const usePlayerStore = defineStore('player', () => {
 
   const playNextSegment = () => {
     const list = filteredSegments.value
-    if (!list.length) {
-      return
-    }
-    const currentIndex = list.findIndex(item => item.id === selectedSegmentId.value)
+    if (!list.length) return
+    const currentIndex = list.findIndex((item) => item.id === selectedSegmentId.value)
     const nextIndex = currentIndex === -1 || currentIndex === list.length - 1 ? 0 : currentIndex + 1
     selectedSegmentId.value = list[nextIndex].id
     currentTime.value = list[nextIndex].start
   }
 
   const updateTrackSegments = (trackId, segments) => {
-    const target = mockOperaList.find(item => item.id === trackId)
-    if (!target) {
-      return
-    }
+    const target = mockOperaList.find((item) => item.id === trackId)
+    if (!target) return
     target.segments = (segments || []).map((item, index) => ({
       id: item.id || `manual-${index + 1}`,
-      name: item.name || `段落${index + 1}`,
+      name: item.name || `段落 ${index + 1}`,
       start: Number(item.start) || 0,
       end: Number(item.end) || 0,
       role: item.role || '未分角色',
-      lyricText: item.lyricText || '导入后可编辑唱词'
+      lyricText: item.lyricText || '导入后可继续编辑唱词'
     }))
     if (currentTrack.value?.id === trackId) {
       currentTrack.value = { ...target, segments: [...target.segments] }
@@ -453,12 +560,11 @@ export const usePlayerStore = defineStore('player', () => {
       sourceUrl: '',
       licenseNote: '用户本地导入素材',
       lyrics: [
-        { time: 0, text: '本地文件暂无唱词，可在切段面板补充' },
-        { time: 12, text: '建议按句录入唱词，便于逐段跟唱' }
+        { time: 0, text: '本地文件暂无唱词，可在切段面板补充。' },
+        { time: 12, text: '建议按句录入歌词，便于逐段跟唱。' }
       ],
       segments: defaultSegments
     }
-    // 将导入的新数据加入列表前列
     mockOperaList.unshift(newTrack)
     importedTrackIds.value.unshift(newTrack.id)
     playTrack(newTrack)
@@ -467,7 +573,7 @@ export const usePlayerStore = defineStore('player', () => {
   const addPublishedTrack = (payload) => {
     const normalizedSegments = (payload.segments || []).map((item, index) => ({
       id: item.id || `pub-seg-${Date.now()}-${index + 1}`,
-      name: item.name || `第${index + 1}句`,
+      name: item.name || `第 ${index + 1} 句`,
       start: Number(item.start) || 0,
       end: Number(item.end) || 0,
       role: item.role || '未分角色',
@@ -496,11 +602,9 @@ export const usePlayerStore = defineStore('player', () => {
   }
 
   const addTrackToLearn = (trackId) => {
-    if (learnTrackIds.value.includes(trackId)) {
-      return
-    }
+    if (learnTrackIds.value.includes(trackId)) return
     learnTrackIds.value.push(trackId)
-    const track = mockOperaList.find(item => item.id === trackId)
+    const track = mockOperaList.find((item) => item.id === trackId)
     learnProgress.value[trackId] = {
       practicedSegments: 0,
       totalSegments: track?.segments?.length || 0,
@@ -509,14 +613,14 @@ export const usePlayerStore = defineStore('player', () => {
   }
 
   const removeTrackFromLearn = (trackId) => {
-    learnTrackIds.value = learnTrackIds.value.filter(id => id !== trackId)
+    learnTrackIds.value = learnTrackIds.value.filter((id) => id !== trackId)
     delete learnProgress.value[trackId]
   }
 
   const isTrackInLearn = (trackId) => learnTrackIds.value.includes(trackId)
 
   const touchTrackPractice = (trackId) => {
-    const track = mockOperaList.find(item => item.id === trackId)
+    const track = mockOperaList.find((item) => item.id === trackId)
     if (!learnProgress.value[trackId]) {
       learnProgress.value[trackId] = {
         practicedSegments: 0,
@@ -529,10 +633,8 @@ export const usePlayerStore = defineStore('player', () => {
   }
 
   const markTrackSegmentPracticed = (trackId, count = 1) => {
-    const track = mockOperaList.find(item => item.id === trackId)
-    if (!track) {
-      return
-    }
+    const track = mockOperaList.find((item) => item.id === trackId)
+    if (!track) return
     touchTrackPractice(trackId)
     const total = track.segments?.length || 0
     const current = learnProgress.value[trackId].practicedSegments || 0
@@ -541,9 +643,7 @@ export const usePlayerStore = defineStore('player', () => {
 
   const getTrackProgress = (trackId) => {
     const info = learnProgress.value[trackId]
-    if (!info || !info.totalSegments) {
-      return 0
-    }
+    if (!info || !info.totalSegments) return 0
     return Math.round((info.practicedSegments / info.totalSegments) * 100)
   }
 

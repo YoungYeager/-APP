@@ -3,9 +3,9 @@
     <section class="hero-card">
       <div>
         <p class="eyebrow">创作与上架台</p>
-        <h1>把作品发布能力升级成“内容上架 + 周边管理 + 运营联动”的创作中台原型</h1>
+        <h1>把作品发布升级成“内容上架 + 周边管理 + 运营联动”的创作中台</h1>
         <p class="hero-copy">
-          保留原有音频导入、AI 识别和歌词校准，并补上商品运营视角，让它更贴近图表中的内容上架管理和戏曲周边管理。
+          保留音频导入、AI 识别和歌词校准，同时补上内容管理与周边商品联动，让创作者工作流更完整。
         </p>
       </div>
       <div class="hero-metrics">
@@ -26,7 +26,7 @@
         <input v-model="form.title" class="input" placeholder="曲目标题" />
         <input v-model="form.artist" class="input" placeholder="演唱者 / 发布者" />
         <input v-model="form.category" class="input" placeholder="剧种" />
-        <input v-model="form.role" class="input" placeholder="主角色" />
+        <input v-model="form.role" class="input" placeholder="主要角色" />
       </div>
       <input ref="fileRef" type="file" accept="audio/*" class="hidden-input" @change="handleFileChange" />
       <button class="primary-btn" @click="fileRef?.click()">导入音频并创建草稿</button>
@@ -34,7 +34,7 @@
 
     <section v-if="draft" class="panel-card">
       <div class="section-head">
-        <h2>作品草稿详情</h2>
+        <h2>草稿详情</h2>
         <select class="select" :value="publishStore.currentDraftId" @change="selectDraft">
           <option v-for="item in publishStore.drafts" :key="item.id" :value="item.id">
             {{ item.meta.title }}
@@ -60,15 +60,33 @@
       <h2>句级歌词校准</h2>
       <div v-for="line in draft.timeline.lines" :key="line.id" class="line-editor">
         <input class="input text" :value="line.text" @input="updateLine(line.id, 'text', $event.target.value)" />
-        <input class="input time" type="number" min="0" step="0.1" :value="line.start" @input="updateLine(line.id, 'start', Number($event.target.value))" />
-        <input class="input time" type="number" min="0" step="0.1" :value="line.end" @input="updateLine(line.id, 'end', Number($event.target.value))" />
+        <input
+          class="input time"
+          type="number"
+          min="0"
+          step="0.1"
+          :value="line.start"
+          @input="updateLine(line.id, 'start', Number($event.target.value))"
+        />
+        <input
+          class="input time"
+          type="number"
+          min="0"
+          step="0.1"
+          :value="line.end"
+          @input="updateLine(line.id, 'end', Number($event.target.value))"
+        />
         <input class="input role" :value="line.role" @input="updateLine(line.id, 'role', $event.target.value)" />
       </div>
     </section>
 
     <section v-if="draft" class="panel-card">
       <h2>手动导入歌词文本</h2>
-      <textarea v-model="calibrationText" class="textarea" placeholder="每行一句，系统会重建时间线用于原型演示" />
+      <textarea
+        v-model="calibrationText"
+        class="textarea"
+        placeholder="每行一句，系统会重建时间线用于原型演示"
+      />
       <div class="action-row">
         <input ref="txtFileRef" type="file" accept=".txt,.lrc" class="hidden-input" @change="importTextFile" />
         <button class="ghost-btn" @click="txtFileRef?.click()">导入 txt / lrc</button>
@@ -88,7 +106,7 @@
     <section class="panel-card">
       <div class="section-head">
         <h2>周边商品管理</h2>
-        <span class="section-tip">模拟管理平台联动</span>
+        <span class="section-tip">模拟创作者后台联动</span>
       </div>
       <div class="goods-list">
         <div v-for="item in userStore.creatorGoods" :key="item.id" class="goods-item">

@@ -38,7 +38,9 @@
 
         <div class="quick-row">
           <button class="chip" :class="{ active: bgmMode === 'original' }" @click="setBgmMode('original')">原唱</button>
-          <button class="chip" :class="{ active: bgmMode === 'accompaniment' }" @click="setBgmMode('accompaniment')">伴奏</button>
+          <button class="chip" :class="{ active: bgmMode === 'accompaniment' }" @click="setBgmMode('accompaniment')">
+            伴奏
+          </button>
           <button class="chip" @click="goPrevSegment">上一段</button>
           <button class="chip" @click="goNextSegment">下一段</button>
         </div>
@@ -80,10 +82,14 @@
           <p v-if="phase === 'ready'">点击开始后会先预听，再进入录音。</p>
           <p v-else-if="phase === 'countdown'">把节奏和气口对准当前唱句。</p>
           <p v-else-if="phase === 'recording'">
-            {{ usingMockRecording ? '当前处于演示录唱模式，系统会模拟录唱并逐段给出评分。' : '系统会按段落自动推进，并逐段生成评分。' }}
+            {{
+              usingMockRecording
+                ? '当前处于演示录唱模式，系统会模拟录音并逐段给出评分。'
+                : '系统会按段落自动推进，并逐段生成评分。'
+            }}
           </p>
           <p v-else-if="phase === 'paused'">你可以继续、重录，或者直接结束本次录唱。</p>
-          <p v-else>可以查看评分结果，也可以回听录音再发布。</p>
+          <p v-else>可以查看评分结果，也可以回听录音后再发布。</p>
         </div>
 
         <transition name="fade-pop">
@@ -100,14 +106,18 @@
           当前浏览器没有可用麦克风权限，已自动切换为原型演示模式。
         </div>
       </section>
-
     </main>
 
     <footer class="control-dock">
       <div class="transport">
-        <button class="icon-control" :disabled="phase === 'countdown'" @click="toggleAccompaniment">
-          <span v-if="playerStore.isPlaying">❚❚</span>
-          <span v-else>▶</span>
+        <button
+          class="icon-control"
+          :class="{ playing: playerStore.isPlaying }"
+          :aria-label="playerStore.isPlaying ? '暂停' : '播放'"
+          :disabled="phase === 'countdown'"
+          @click="toggleAccompaniment"
+        >
+          <span class="play-icon" aria-hidden="true"></span>
         </button>
         <div class="transport-meta">
           <span class="transport-mode">{{ bgmMode === 'accompaniment' ? '伴奏轨' : '原唱轨' }}</span>
@@ -126,7 +136,9 @@
       />
 
       <div class="record-actions">
-        <button v-if="phase === 'ready'" class="primary-btn large" @click="startWithCountdown">开始跟唱</button>
+        <button v-if="phase === 'ready' || phase === 'finished'" class="primary-btn large" @click="startWithCountdown">
+          {{ phase === 'finished' ? '再录一次' : '开始跟唱' }}
+        </button>
         <button v-else-if="phase === 'countdown'" class="ghost-btn large" disabled>准备中 {{ countdown }}s</button>
 
         <template v-else-if="phase === 'recording'">
@@ -140,8 +152,6 @@
           <button class="ghost-btn" @click="restartRecording">重录</button>
           <button class="primary-btn" @click="finishRecording">结束</button>
         </template>
-
-        <button v-else class="primary-btn large" @click="goResult">查看结果</button>
       </div>
     </footer>
   </div>
@@ -175,6 +185,12 @@ const resumeSession = singStore.sessions.find(
 const sessionToUse = resumeSession || (track.value ? singStore.createSession(track.value) : null)
 if (sessionToUse) {
   singStore.setCurrentSession(sessionToUse.id)
+  const targetSegmentId = String(route.query.segmentId || playerStore.selectedSegmentId || '')
+  const targetSegment = sessionToUse.segments.find((item) => item.id === targetSegmentId)
+  if (targetSegment) {
+    singStore.setCurrentSegment(sessionToUse.id, targetSegment.id)
+    playerStore.currentTime = Number(targetSegment.start || 0)
+  }
 }
 
 const session = computed(() => singStore.currentSession)
@@ -572,7 +588,9 @@ const abortPractice = () => {
   if (mediaRecorder.value?.state === 'recording' || mediaRecorder.value?.state === 'paused') {
     try {
       mediaRecorder.value.stop()
-    } catch {}
+    } catch {
+      /* ignore */
+    }
   }
   mediaStream.value?.getTracks()?.forEach((item) => item.stop())
   playerStore.isPlaying = false
@@ -1016,6 +1034,44 @@ watch(
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.08);
   color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.play-icon {
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 14px solid currentColor;
+  margin-left: 3px;
+}
+
+.icon-control.playing .play-icon {
+  width: 14px;
+  height: 18px;
+  border: none;
+  margin-left: 0;
+  position: relative;
+}
+
+.icon-control.playing .play-icon::before,
+.icon-control.playing .play-icon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 5px;
+  height: 18px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.icon-control.playing .play-icon::before {
+  left: 0;
+}
+
+.icon-control.playing .play-icon::after {
+  right: 0;
 }
 
 .seek-slider {

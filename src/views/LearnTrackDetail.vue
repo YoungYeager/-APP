@@ -25,8 +25,6 @@
       <div class="action-grid">
         <button class="action-card" @click="playDemo">听示范</button>
         <button class="action-card" @click="router.push(`/sing-practice/${track.id}`)">进入跟唱</button>
-        <button class="action-card" @click="markSegmentDone">完成一段</button>
-        <button class="action-card" @click="router.push('/learn')">返回任务页</button>
       </div>
     </section>
 
@@ -120,15 +118,14 @@ const startPracticeCore = (segmentId = '') => {
     playerStore.setSelectedSegment(segmentId)
   }
   playerStore.touchTrackPractice(track.value.id)
-  router.push(`/sing-practice/${track.value.id}`)
+  router.push({
+    path: `/sing-practice/${track.value.id}`,
+    query: segmentId ? { segmentId } : {}
+  })
 }
 
 const startWithSegment = (segmentId) => startPracticeCore(segmentId)
 
-const markSegmentDone = () => {
-  if (!track.value) return
-  playerStore.markTrackSegmentPracticed(track.value.id, 1)
-}
 </script>
 
 <style scoped>

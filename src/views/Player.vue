@@ -42,9 +42,7 @@
             <span class="badge primary">{{ track.mediaType === 'video' ? '视频听曲' : '音频听曲' }}</span>
             <span class="badge">{{ roleSummary }}</span>
           </div>
-          <p class="hero-desc">
-            支持听曲、看词、按角色筛段，下一步可一键进入跟唱页继续录唱和评分。
-          </p>
+          <p class="hero-desc">支持听曲、看词、按角色练段，下一步可一键进入跟唱页继续录唱和评分。</p>
         </div>
       </section>
 
@@ -56,14 +54,14 @@
           歌词舞台
         </button>
         <button class="mode-btn" :class="{ active: stageMode === 'segments' }" @click="stageMode = 'segments'">
-          段落练耳
+          段落练习
         </button>
       </section>
 
       <section v-if="stageMode === 'cover'" class="cover-stage">
         <div class="cover-stage-copy">
           <strong>沉浸听曲</strong>
-          <p>点击下方切换到歌词舞台或段落练耳，唱片会自动收起，为主内容让出空间。</p>
+          <p>点击下方切换到歌词舞台或段落练习，唱片会自动收起，为主内容让出空间。</p>
         </div>
       </section>
 

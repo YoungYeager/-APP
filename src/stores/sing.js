@@ -1,5 +1,5 @@
-import { defineStore } from 'pinia'
 import { computed, ref, watch } from 'vue'
+import { defineStore } from 'pinia'
 import { usePlayerStore } from './player'
 
 const SESSIONS_STORAGE_KEY = 'xiqu-sing-sessions-v1'
@@ -20,9 +20,7 @@ export const useSingStore = defineStore('sing', () => {
   const loadSessionsFromStorage = () => {
     try {
       const raw = localStorage.getItem(SESSIONS_STORAGE_KEY)
-      if (!raw) {
-        return
-      }
+      if (!raw) return
       const parsed = JSON.parse(raw)
       if (Array.isArray(parsed)) {
         sessions.value = parsed
@@ -43,18 +41,18 @@ export const useSingStore = defineStore('sing', () => {
   loadSessionsFromStorage()
   watch(sessions, persistSessions, { deep: true })
 
-  const currentSession = computed(() => sessions.value.find(item => item.id === currentSessionId.value) || null)
+  const currentSession = computed(() => sessions.value.find((item) => item.id === currentSessionId.value) || null)
 
   const mySungSessions = computed(() =>
     [...sessions.value].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
   )
 
   const segmentPracticeCount = computed(() =>
-    sessions.value.reduce((n, s) => n + Object.keys(s.segmentScores || {}).length, 0)
+    sessions.value.reduce((count, item) => count + Object.keys(item.segmentScores || {}).length, 0)
   )
 
   const createSession = (track) => {
-    const segments = (track?.segments || []).map(item => ({
+    const segments = (track?.segments || []).map((item) => ({
       id: item.id,
       name: item.name,
       role: item.role || '未分角色',
@@ -62,11 +60,12 @@ export const useSingStore = defineStore('sing', () => {
       end: Number(item.end) || 0,
       lyricText: item.lyricText || ''
     }))
+
     const session = {
       id: `sing-${Date.now()}`,
       trackId: track?.id,
       trackTitle: track?.title || '未命名曲目',
-      artist: track?.artist || '未知',
+      artist: track?.artist || '未知演唱者',
       createdAt: Date.now(),
       status: 'ready',
       segmentScores: {},
@@ -77,6 +76,7 @@ export const useSingStore = defineStore('sing', () => {
       audioUrl: '',
       mimeType: ''
     }
+
     sessions.value.unshift(session)
     currentSessionId.value = session.id
     return session
@@ -87,19 +87,19 @@ export const useSingStore = defineStore('sing', () => {
   }
 
   const updateSessionStatus = (sessionId, status) => {
-    const target = sessions.value.find(item => item.id === sessionId)
+    const target = sessions.value.find((item) => item.id === sessionId)
     if (!target) return
     target.status = status
   }
 
   const setCurrentSegment = (sessionId, segmentId) => {
-    const target = sessions.value.find(item => item.id === sessionId)
+    const target = sessions.value.find((item) => item.id === sessionId)
     if (!target) return
     target.currentSegmentId = segmentId
   }
 
   const pickRandomSegment = (sessionId) => {
-    const target = sessions.value.find(item => item.id === sessionId)
+    const target = sessions.value.find((item) => item.id === sessionId)
     if (!target || !target.segments.length) return null
     const random = target.segments[Math.floor(Math.random() * target.segments.length)]
     target.currentSegmentId = random.id
@@ -107,7 +107,7 @@ export const useSingStore = defineStore('sing', () => {
   }
 
   const evaluateSegment = (sessionId, segmentId) => {
-    const target = sessions.value.find(item => item.id === sessionId)
+    const target = sessions.value.find((item) => item.id === sessionId)
     if (!target) return null
     const word = clamp(Math.round(68 + Math.random() * 30), 60, 99)
     const tone = clamp(Math.round(66 + Math.random() * 32), 60, 99)
@@ -125,7 +125,7 @@ export const useSingStore = defineStore('sing', () => {
   }
 
   const finishSession = (sessionId) => {
-    const target = sessions.value.find(item => item.id === sessionId)
+    const target = sessions.value.find((item) => item.id === sessionId)
     if (!target) return
     const values = Object.values(target.segmentScores)
     if (!values.length) {
@@ -142,14 +142,14 @@ export const useSingStore = defineStore('sing', () => {
   }
 
   const attachSessionAudio = (sessionId, audioUrl, mimeType = 'audio/webm') => {
-    const target = sessions.value.find(item => item.id === sessionId)
+    const target = sessions.value.find((item) => item.id === sessionId)
     if (!target) return
     target.audioUrl = audioUrl
     target.mimeType = mimeType
   }
 
   const saveSessionToLocal = (sessionId) => {
-    const target = sessions.value.find(item => item.id === sessionId)
+    const target = sessions.value.find((item) => item.id === sessionId)
     if (!target?.audioUrl) return
     const a = document.createElement('a')
     a.href = target.audioUrl
@@ -173,7 +173,7 @@ export const useSingStore = defineStore('sing', () => {
   }
 
   const publishSessionToMoments = (sessionId) => {
-    const target = sessions.value.find(item => item.id === sessionId)
+    const target = sessions.value.find((item) => item.id === sessionId)
     if (!target) return null
     const playerStore = usePlayerStore()
     return {
@@ -187,7 +187,7 @@ export const useSingStore = defineStore('sing', () => {
       audioUrl: target.audioUrl,
       segmentCount: target.segments.length,
       fromTrackId: target.trackId,
-      roleSummary: [...new Set(target.segments.map(item => item.role))].join(' / '),
+      roleSummary: [...new Set(target.segments.map((item) => item.role))].join(' / '),
       source: playerStore.currentTrack?.sourceType || 'practice'
     }
   }

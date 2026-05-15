@@ -11,6 +11,16 @@ const creatorGoodsSeed = [
   { id: 'goods-2', title: '闽剧人物帆布袋', status: '待审核', inventory: 20 }
 ]
 
+const boughtGoodsSeed = [
+  { id: 'bought-1', title: '牡丹亭人物书签礼盒', status: '待收货', amount: 68 },
+  { id: 'bought-2', title: '闽剧唱段练声卡', status: '已完成', amount: 99 }
+]
+
+const favoriteGoodsSeed = [
+  { id: 'fav-good-1', title: '戏服纹样丝巾', price: 168 },
+  { id: 'fav-good-2', title: '角色脸谱徽章套装', price: 49 }
+]
+
 export const useUserStore = defineStore('user', () => {
   const settingsStore = useSettingsStore()
   const playerStore = usePlayerStore()
@@ -20,6 +30,8 @@ export const useUserStore = defineStore('user', () => {
 
   const points = ref(2860)
   const creatorGoods = ref(creatorGoodsSeed)
+  const boughtGoods = ref(boughtGoodsSeed)
+  const favoriteGoods = ref(favoriteGoodsSeed)
 
   const grantPoints = (amount, _reason = '') => {
     points.value += Number(amount || 0)
@@ -70,6 +82,8 @@ export const useUserStore = defineStore('user', () => {
   return {
     points,
     creatorGoods,
+    boughtGoods,
+    favoriteGoods,
     currentUser,
     creatorOverview,
     userAssetSummary,
