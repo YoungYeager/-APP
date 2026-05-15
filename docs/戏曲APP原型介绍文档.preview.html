@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="file:///C:/Users/14626/Desktop/戏曲APP产品原型/docs/">
+  <style>
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      line-height: 1.7;
+      color: #111827;
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    h1, h2, h3 {
+      margin-top: 1.2em;
+      margin-bottom: 0.5em;
+      line-height: 1.35;
+    }
+    p, li {
+      font-size: 14px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+      margin: 8px 0 14px;
+    }
+    code {
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+<h1>戏曲 APP 介绍文档</h1>
+<h2>1. 项目定位</h2>
+<p>本原型面向戏曲爱好者与学习者，定位为“点播 + 跟唱 + 内容发布 + 社交互动”的综合平台。</p>
+<p>核心价值是将传统戏曲学习流程产品化，让用户可以从听曲、分段练习、发布作品到同城交流形成闭环。</p>
+<h2>2. 核心功能概览</h2>
+<ul>
+<li>**听曲播放器**：听曲页仅承载“音频+曲词”；若该曲目有 MV/视频，则自动以视频播放替代纯音频。</li>
+<li>**跟唱评分页**：跟唱页独立于听曲页，支持分段学习、角色筛选、段落切换、自动反复练（A-B 循环）。</li>
+<li>**歌词与评分能力**：听曲页展示曲词；跟唱页按时间滚动歌词，并输出字词/音调等维度评分。</li>
+<li>**发布中心**：用户导入音频后，可进行 AI 自动排词与手动校准，并发布到曲库。</li>
+<li>**社区互动**：支持同城动态、关注、点赞/踩、表情评论、私聊、专栏订阅。</li>
+</ul>
+<h2>3. 业务流程（客户视角）</h2>
+<p>用户进入首页浏览戏曲并点播试听。</p>
+<p>在听曲播放器完成熟悉后，进入独立跟唱评分页，按段落和角色进行练习。</p>
+<p>用户在发布中心上传跟唱音频，系统自动识别歌词时间轴。</p>
+<p>用户可手动导入字词文本进行校准，确认后发布。</p>
+<p>发布内容进入同城动态流，其他用户可点赞、评论、关注与交流。</p>
+<h2>4. 主要页面展示</h2>
+<h3>4.1 首页（点播入口）</h3>
+<figure><img src="./screenshots-mobile/01-home-mobile.png" alt="首页" /></figure>
+<ul>
+<li>展示推荐曲目与分类入口。</li>
+<li>点击曲目可直接开始播放。</li>
+</ul>
+<h3>4.2 学唱页（学习中心）</h3>
+<figure><img src="./screenshots-mobile/02-learn-mobile.png" alt="学唱页" /></figure>
+<ul>
+<li>展示推荐训练内容、学习提示与练习入口。</li>
+<li>引导用户进入分段跟唱与角色练习。</li>
+</ul>
+<h3>4.3 发布页（AI 排词 + 校准 + 发布）</h3>
+<figure><img src="./screenshots-mobile/03-publish-mobile.png" alt="发布页" /></figure>
+<ul>
+<li>导入音频并创建发布草稿。</li>
+<li>AI 自动识别歌词并生成时间轴。</li>
+<li>支持手动校准（文本、起止时间、角色）与导入 txt/lrc。</li>
+</ul>
+<h3>4.4 社区页（同城动态 + 互动）</h3>
+<figure><img src="./screenshots-mobile/04-social-mobile.png" alt="社区页" /></figure>
+<ul>
+<li>同城/附近动态推荐。</li>
+<li>支持关注、点赞、踩、表情评论与发布跟唱动态。</li>
+<li>提供专栏订阅与私聊入口。</li>
+</ul>
+<h3>4.5 我的页（个人与本地管理）</h3>
+<figure><img src="./screenshots-mobile/05-profile-mobile.png" alt="我的页" /></figure>
+<ul>
+<li>展示个人信息、学习统计与本地导入入口。</li>
+<li>支持导入后切段准备与后续练习。</li>
+</ul>
+<h3>4.6 听曲播放器页（音频/视频播放）</h3>
+<figure><img src="./screenshots-mobile/06-player-mobile.png" alt="播放器页" /></figure>
+<ul>
+<li>**页面定位**：仅用于欣赏与熟悉唱段，不承载评分逻辑。</li>
+<li>**播放内容**：默认播放音频并展示曲词；若曲目带 MV/视频资源，则自动播放视频并同步显示曲词。</li>
+<li>**核心交互**：支持进度拖动、暂停/继续、上下曲切换、切页不断播。</li>
+</ul>
+<h3>4.7 跟唱评分页（学习闭环核心）</h3>
+<figure><img src="./screenshots-mobile/07-singing-mobile.png" alt="跟唱页" /></figure>
+<ul>
+<li>**页面目标**：把“会听”转化为“会唱”，通过分段训练降低戏曲学习门槛。</li>
+<li>**分段与角色练习**：按段落与角色（生/旦等）定位训练内容，适合按句精练。</li>
+<li>**自动反复练**：开启后段落结束自动回到段首循环，便于反复打磨难点句。</li>
+<li>**歌词滚动对齐**：跟唱时歌词按时间高亮滚动，帮助用户对齐节奏与咬字。</li>
+<li>**评分维度**：支持字词准确度、音调匹配度、节奏稳定度等评分展示（用于练习反馈）。</li>
+</ul>
+<p>#### 跟唱用户路径（演示讲解建议）</p>
+<p>用户从首页进入听曲播放器，先熟悉旋律与曲词。</p>
+<p>进入独立跟唱评分页，按角色选择目标段落。</p>
+<p>开启“自动反复练”，针对单句进行多轮练习。</p>
+<p>观察歌词高亮滚动，修正节奏与吐字。</p>
+<p>完成后可进入发布中心，上传跟唱音频并进行 AI 排词发布。</p>
+<p>#### 客户价值说明</p>
+<ul>
+<li>**提升学习效率**：分段 + 循环机制显著缩短单句掌握时间。</li>
+<li>**提升用户留存**：可见进步路径（听 -&gt; 跟唱 -&gt; 发布 -&gt; 社交）形成持续使用动力。</li>
+<li>**支撑课程化运营**：后续可扩展打分、学习报告、导师点评等增值功能。</li>
+</ul>
+</body>
+</html>
